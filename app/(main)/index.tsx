@@ -1,20 +1,20 @@
 import Grid from "@/components/grid";
 import ProductGridItems from "@/components/grid/product-grid-items";
-import { usePerfumes } from "@/hooks/usePerfumes";
+import { useProducts } from "@/hooks/useProducts";
 
 export const metadata = {
-  title: "Perfumes",
-  description: "Los mejores perfumes originales al mejor precio",
+  title: "Moon Beauty",
+  description: "Explora el catálogo de Moon Beauty y encuentra maquillaje y artículos de belleza para tu estilo.",
 };
 
 export default function MainPage() {
-  const { perfumes } = usePerfumes();
+  const { products } = useProducts();
 
   return (
     <>
-      {perfumes.length > 0 ? (
+      {products.length > 0 ? (
         <Grid className='grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'>
-          <ProductGridItems perfumes={perfumes} />
+          <ProductGridItems products={products} />
         </Grid>
       ) : null}
     </>

@@ -1,7 +1,8 @@
-export interface IPerfume {
+export interface IProduct {
   id: string;
   image: string;
-  house: string;
+  brand: string;
+  category: string;
   name: string;
   price: number;
   stock: number;

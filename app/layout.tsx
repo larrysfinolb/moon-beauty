@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Oasis Perfume",
-  description: "Las mejores fragancias para cada ocasión las encuentras en Oasis Perfume.",
+  title: "Moon Beauty",
+  description: "Descubre maquillaje y artículos de belleza de Moon Beauty para tu rutina diaria.",
 };
 
 export default function RootLayout({

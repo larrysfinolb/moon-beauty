@@ -1,9 +1,9 @@
-import type { IPerfume } from "@/types/perfume";
+import type { IProduct } from "@/types/product";
 import notion from "@/utils/notion";
 import { isFullPage } from "@notionhq/client";
 import { NextResponse } from "next/server";
 
-const DATABASE_ID = process.env.PERFUME_DATABASE as string;
+const DATABASE_ID = process.env.MOON_BEAUTY_DATABASE as string;
 
 export async function GET() {
   try {
@@ -11,7 +11,7 @@ export async function GET() {
       database_id: DATABASE_ID,
       sorts: [
         {
-          property: "house",
+          property: "brand",
           direction: "ascending" as const,
         },
       ],
@@ -19,7 +19,7 @@ export async function GET() {
 
     const { results } = await notion.databases.query(query);
 
-    const perfumes: IPerfume[] = results.filter(isFullPage).map((page) => {
+    const products: IProduct[] = results.filter(isFullPage).map((page) => {
       const { properties } = page;
 
       const id = "unique_id" in properties.id ? properties.id.unique_id.number : null;
@@ -27,7 +27,8 @@ export async function GET() {
         "files" in properties.image && properties.image.files.length > 0 && "file" in properties.image.files[0]
           ? properties.image.files[0].file.url
           : null;
-      const house = "select" in properties.house && properties.house.select ? properties.house.select.name : null;
+      const brand = "select" in properties.brand && properties.brand.select ? properties.brand.select.name : null;
+      const category = "select" in properties.category && properties.category.select ? properties.category.select.name : null;
       const name = "title" in properties.name ? properties.name.title[0]?.plain_text : null;
       const price = "number" in properties.regular_price ? properties.regular_price.number : null;
       const stock = "number" in properties.stock ? properties.stock.number : null;
@@ -43,7 +44,8 @@ export async function GET() {
       return {
         id: String(id),
         image: image ?? "",
-        house: house ?? "",
+        brand: brand ?? "",
+        category: category ?? "",
         name: name ?? "",
         price: price ?? 0,
         stock: stock ?? 0,
@@ -52,7 +54,7 @@ export async function GET() {
       };
     });
 
-    return NextResponse.json(perfumes);
+    return NextResponse.json(products);
   } catch (error) {
     console.error(error);
     return NextResponse.json({ error: "INTERNAL SERVER ERROR" }, { status: 500 });
