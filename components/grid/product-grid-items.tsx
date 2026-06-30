@@ -14,7 +14,8 @@ export default function ProductGridItems({ products }: { products: IProduct[] })
               label={{
                 title: product.name,
                 price: product.price.toString(),
-                stock: product.stock
+                stock: product.stock,
+                category: product.category
               }}
               src={product.image}
               fill
