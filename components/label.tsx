@@ -17,8 +17,10 @@ const Label = ({
         "lg:px-20 lg:pb-[35%]": position === "center",
       })}
     >
-      <div className='flex items-center rounded-full border bg-white/70 p-1 text-xs font-semibold text-black backdrop-blur-md dark:border-neutral-800 dark:bg-black/70 dark:text-white'>
-        <h3 className='mr-4 line-clamp-2 grow pl-2 leading-none tracking-tight'>{title}</h3>
+      <div className='inline-flex max-w-fit items-center justify-between gap-2 rounded-full border bg-white/70 p-1 text-xs font-semibold text-black backdrop-blur-md dark:border-neutral-800 dark:bg-black/70 dark:text-white'>
+        <div className='flex min-w-0 flex-col gap-1 pl-2'>
+          <h3 className='mr-4 line-clamp-2 leading-none tracking-tight'>{title}</h3>
+        </div>
         <p suppressHydrationWarning={true} 
           className={clsx(
             'flex-none rounded-full p-2 text-white',

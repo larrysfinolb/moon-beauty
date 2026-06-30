@@ -31,7 +31,26 @@ export function useProducts() {
     };
   }, []);
 
-  const sortedProducts = [...products].sort((a, b) => a.brand.localeCompare(b.brand));
+  const categoryOrder: Record<string, number> = {
+    rostro: 0,
+    'ojos/cejas': 1,
+    labios: 2,
+    skincare: 3,
+    artículos: 4,
+  };
+
+  const sortedProducts = [...products].sort((a, b) => {
+    const categoryA = a.category?.toLowerCase() ?? "";
+    const categoryB = b.category?.toLowerCase() ?? "";
+    const orderA = categoryOrder[categoryA] ?? Number.MAX_SAFE_INTEGER;
+    const orderB = categoryOrder[categoryB] ?? Number.MAX_SAFE_INTEGER;
+
+    if (orderA !== orderB) {
+      return orderA - orderB;
+    }
+
+    return a.brand.localeCompare(b.brand);
+  });
 
   return { products: sortedProducts, loading };
 }
